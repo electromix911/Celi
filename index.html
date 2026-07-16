@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(#ffb6d9,#ffe6f2);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+}
+
+.caja{
+background:white;
+padding:25px;
+border-radius:20px;
+max-width:500px;
+box-shadow:0 0 20px pink;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+img{
+display:none;
+margin-top:20px;
+width:250px;
+border-radius:15px;
+}
+
+.corazon{
+position:absolute;
+bottom:-20px;
+font-size:22px;
+animation:subir 5s linear infinite;
+}
+
+@keyframes subir{
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="caja">
+<h2>💖 Para ti 💖</h2>
+
+<p>
+Desde aquel karaoke me quedó grabada tu hermosa sonrisa. Transmites una paz muy bonita y solo quería decirte que eres una persona muy especial. ❤️
+</p>
+
+<button onclick="ver()">💖 Ver mi sorpresa 💖</button>
+
+<br>
+
+<img id="foto" src="foto.jpg">
+
+</div>
+
+<script>
+function ver(){
+document.getElementById("foto").style.display="block";
+setInterval(()=>{
+let c=document.createElement("div");
+c.className="corazon";
+c.innerHTML="❤️";
+c.style.left=Math.random()*100+"vw";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),5000);
+},200);
+}
+</script>
+
+</body>
+</html>
